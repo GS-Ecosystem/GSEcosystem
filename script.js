@@ -8,7 +8,7 @@ const translations = {
     "contact-cooperation": "Связаться / Сотрудничество",
     "app-doc": "Документация по приложениям",
     "web-priv": "Политика конфиденциальности сайта",
-    "mit-license": "Лицензионное соглашение(MIT)",
+    "mit-license": "Лицензионное соглашение (MIT)",
     "app-priv": "Политика конфиденциальности приложений",
     "doc": "Документация",
     "gs-apps": "GS | Приложения",
@@ -16,7 +16,7 @@ const translations = {
     "desk-apps": "Десктопные приложения",
     "source": "Исходный код",
     "gs-ht": "GS.HTTP для Android",
-    "gs-mn": "GS.HTTP.Desktop для Windows/Linux",
+    "gs-mn": "GS.HTTP.Desktop для Windows/Linux"
   },
   en: {
     "nav-main": "Main",
@@ -27,7 +27,7 @@ const translations = {
     "contact-cooperation": "Contact / Cooperation",
     "app-doc": "Application documentation",
     "web-priv": "Web privacy policy",
-    "mit-license": "License Agreement(MIT)",
+    "mit-license": "License Agreement (MIT)",
     "app-priv": "App privacy policy",
     "doc": "Documentation",
     "gs-apps": "GS | Applications",
@@ -35,32 +35,27 @@ const translations = {
     "desk-apps": "Desktop applications",
     "source": "Source code",
     "gs-ht": "GS.HTTP for Android",
-    "gs-mn": "GS.HTTP.Desktop for Windows/Linux",
-    
-  },
+    "gs-mn": "GS.HTTP.Desktop for Windows/Linux"
+  }
 };
 
 function applyLanguage(lang) {
-  const elements = document.querySelectorAll("[data-lang-key]");
-  elements.forEach((element) => {
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll("[data-lang-key]").forEach((element) => {
     const key = element.getAttribute("data-lang-key");
-    if (translations[lang] && translations[lang][key]) {
+    if (translations[lang]?.[key]) {
       element.textContent = translations[lang][key];
     }
   });
 
   const langButton = document.querySelector(".lang-button");
   if (langButton) {
-    langButton.firstChild.textContent = lang.toUpperCase();
+    langButton.textContent = lang.toUpperCase();
   }
 
-  const langItems = document.querySelectorAll(".lang-item");
-  langItems.forEach((item) => {
-    if (item.getAttribute("data-lang") === lang) {
-      item.classList.add("active");
-    } else {
-      item.classList.remove("active");
-    }
+  document.querySelectorAll(".lang-item").forEach((item) => {
+    item.classList.toggle("active", item.getAttribute("data-lang") === lang);
   });
 
   localStorage.setItem("selectedLanguage", lang);
@@ -75,29 +70,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (langButton && langSwitcher) {
     langButton.addEventListener("click", (event) => {
-      event.stopPropagation(); 
+      event.stopPropagation();
       langSwitcher.classList.toggle("open");
     });
   }
 
-  
-  const langItems = document.querySelectorAll(".lang-item");
-  langItems.forEach((item) => {
+  document.querySelectorAll(".lang-item").forEach((item) => {
     item.addEventListener("click", (event) => {
       event.preventDefault();
       const targetLang = item.getAttribute("data-lang");
       if (targetLang) {
         applyLanguage(targetLang);
       }
-      
-      if (langSwitcher) langSwitcher.classList.remove("open");
+      langSwitcher?.classList.remove("open");
     });
   });
 
-  
   document.addEventListener("click", () => {
-    if (langSwitcher) {
-      langSwitcher.classList.remove("open");
-    }
+    langSwitcher?.classList.remove("open");
   });
 });
